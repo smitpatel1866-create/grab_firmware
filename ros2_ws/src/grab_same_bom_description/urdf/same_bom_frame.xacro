@@ -1,0 +1,255 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="same_bom_frame" params="prefix:='' show_demo_box:='false' dim inertial">
+    <xacro:property name="rack_xyz" value="${dim['same_bom_dimensions']['rear_rack']['origin_xyz']}"/>
+    <xacro:property name="rack_d" value="${dim['same_bom_dimensions']['rear_rack']['depth']}"/>
+    <xacro:property name="rack_w" value="${dim['same_bom_dimensions']['rear_rack']['width']}"/>
+    <xacro:property name="rack_h" value="${dim['same_bom_dimensions']['rear_rack']['height']}"/>
+    <xacro:property name="rack_r" value="${dim['same_bom_dimensions']['rear_rack']['pillar_radius']}"/>
+    <xacro:property name="rack_px" value="${dim['same_bom_dimensions']['rear_rack']['pillar_x_offset']}"/>
+    <xacro:property name="rack_py" value="${dim['same_bom_dimensions']['rear_rack']['pillar_y_offset']}"/>
+    <xacro:property name="bay1_xyz" value="${dim['same_bom_dimensions']['rear_rack']['bay_1_origin_xyz']}"/>
+    <xacro:property name="bay2_xyz" value="${dim['same_bom_dimensions']['rear_rack']['bay_2_origin_xyz']}"/>
+    <xacro:property name="top_z" value="${dim['same_bom_dimensions']['rear_rack']['top_plate_z_local']}"/>
+    <xacro:property name="portal_x" value="${dim['same_bom_dimensions']['rear_rack']['portal_bridge_target_x_in_rack']}"/>
+    <xacro:property name="rack_c_xyz" value="${dim['same_bom_dimensions']['rear_rack']['collision_box_origin_xyz']}"/>
+    <xacro:property name="rack_c_sz" value="${dim['same_bom_dimensions']['rear_rack']['collision_box_size']}"/>
+    <xacro:property name="rack_i" value="${inertial['same_bom_inertials']['rear_rack_link']}"/>
+
+    <joint name="${prefix}rear_rack_joint" type="fixed">
+      <parent link="${prefix}base_link"/>
+      <child link="${prefix}rear_rack_link"/>
+      <origin xyz="${rack_xyz[0]} ${rack_xyz[1]} ${rack_xyz[2]}" rpy="0 0 0"/>
+    </joint>
+
+    <link name="${prefix}rear_rack_link">
+      <visual>
+        <origin xyz="${-rack_px} ${rack_py} ${rack_h * 0.5}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${rack_r}" length="${rack_h}"/>
+        </geometry>
+        <material name="sb_rack_green"/>
+      </visual>
+      <visual>
+        <origin xyz="${-rack_px} ${-rack_py} ${rack_h * 0.5}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${rack_r}" length="${rack_h}"/>
+        </geometry>
+        <material name="sb_rack_green"/>
+      </visual>
+      <visual>
+        <origin xyz="${rack_px} ${rack_py} ${rack_h * 0.5}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${rack_r}" length="${rack_h}"/>
+        </geometry>
+        <material name="sb_rack_green"/>
+      </visual>
+      <visual>
+        <origin xyz="${rack_px} ${-rack_py} ${rack_h * 0.5}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${rack_r}" length="${rack_h}"/>
+        </geometry>
+        <material name="sb_rack_green"/>
+      </visual>
+      <visual>
+        <origin xyz="${-rack_px} 0.0 0.0850" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.0120 ${rack_py * 2.0} 0.0140"/>
+        </geometry>
+        <material name="sb_rack_green"/>
+      </visual>
+      <visual>
+        <origin xyz="${-rack_px} 0.0 0.2500" rpy="0.65 0 0"/>
+        <geometry>
+          <box size="0.0100 0.2650 0.0100"/>
+        </geometry>
+        <material name="sb_rack_green"/>
+      </visual>
+      <visual>
+        <origin xyz="${-rack_px} 0.0 0.2500" rpy="-0.65 0 0"/>
+        <geometry>
+          <box size="0.0100 0.2650 0.0100"/>
+        </geometry>
+        <material name="sb_rack_green"/>
+      </visual>
+      <visual>
+        <origin xyz="0.0 ${rack_py} 0.0850" rpy="0 0 0"/>
+        <geometry>
+          <box size="${rack_px * 2.0} 0.0120 0.0140"/>
+        </geometry>
+        <material name="sb_rack_green"/>
+      </visual>
+      <visual>
+        <origin xyz="0.0 ${-rack_py} 0.0850" rpy="0 0 0"/>
+        <geometry>
+          <box size="${rack_px * 2.0} 0.0120 0.0140"/>
+        </geometry>
+        <material name="sb_rack_green"/>
+      </visual>
+      <visual>
+        <origin xyz="${(rack_px + portal_x) * 0.5} 0.0550 ${top_z}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${portal_x - rack_px} 0.0160 0.0080"/>
+        </geometry>
+        <material name="sb_rack_green"/>
+      </visual>
+      <visual>
+        <origin xyz="${(rack_px + portal_x) * 0.5} -0.0550 ${top_z}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${portal_x - rack_px} 0.0160 0.0080"/>
+        </geometry>
+        <material name="sb_rack_green"/>
+      </visual>
+      <visual>
+        <origin xyz="${portal_x} 0.0 ${top_z}" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.0280 0.1260 0.0080"/>
+        </geometry>
+        <material name="sb_rack_green"/>
+      </visual>
+      <visual>
+        <origin xyz="${portal_x} 0.0 ${top_z}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.0220" length="0.0140"/>
+        </geometry>
+        <material name="sb_rack_green"/>
+      </visual>
+
+      <collision>
+        <origin xyz="${rack_c_xyz[0]} ${rack_c_xyz[1]} ${rack_c_xyz[2]}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${rack_c_sz[0]} ${rack_c_sz[1]} ${rack_c_sz[2]}"/>
+        </geometry>
+      </collision>
+      <xacro:sb_box_inertia
+        mass="${rack_i['mass']}"
+        xyz="${rack_i['com_xyz'][0]} ${rack_i['com_xyz'][1]} ${rack_i['com_xyz'][2]}"
+        rpy="0 0 0"
+        x="${rack_i['box_size'][0]}"
+        y="${rack_i['box_size'][1]}"
+        z="${rack_i['box_size'][2]}"/>
+    </link>
+    <joint name="${prefix}rear_rack_shelves_visual_joint" type="fixed">
+      <parent link="${prefix}rear_rack_link"/>
+      <child link="${prefix}rear_rack_shelves_visual_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+    <link name="${prefix}rear_rack_shelves_visual_link">
+      <visual>
+        <origin xyz="0.0 0.0 ${bay1_xyz[2]}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${rack_d} ${rack_w} 0.0060"/>
+        </geometry>
+        <material name="sb_deck_dark"/>
+      </visual>
+      <visual>
+        <origin xyz="0.0 0.0 ${bay2_xyz[2]}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${rack_d} ${rack_w} 0.0060"/>
+        </geometry>
+        <material name="sb_deck_dark"/>
+      </visual>
+      <visual>
+        <origin xyz="0.0 0.0 ${top_z}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${rack_d} ${rack_w} 0.0060"/>
+        </geometry>
+        <material name="sb_deck_dark"/>
+      </visual>
+    </link>
+    <joint name="${prefix}rear_rack_lips_visual_joint" type="fixed">
+      <parent link="${prefix}rear_rack_link"/>
+      <child link="${prefix}rear_rack_lips_visual_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+    <link name="${prefix}rear_rack_lips_visual_link">
+      <visual>
+        <origin xyz="0.0620 0.0 ${bay1_xyz[2] + 0.0045}" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.0040 0.2200 0.0030"/>
+        </geometry>
+        <material name="sb_lip_accent"/>
+      </visual>
+      <visual>
+        <origin xyz="-0.0620 0.0 ${bay1_xyz[2] + 0.0080}" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.0040 0.2200 0.0100"/>
+        </geometry>
+        <material name="sb_lip_accent"/>
+      </visual>
+      <visual>
+        <origin xyz="0.0 0.1120 ${bay1_xyz[2] + 0.0080}" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.1160 0.0040 0.0100"/>
+        </geometry>
+        <material name="sb_lip_accent"/>
+      </visual>
+      <visual>
+        <origin xyz="0.0 -0.1120 ${bay1_xyz[2] + 0.0080}" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.1160 0.0040 0.0100"/>
+        </geometry>
+        <material name="sb_lip_accent"/>
+      </visual>
+      <visual>
+        <origin xyz="0.0620 0.0 ${bay2_xyz[2] + 0.0045}" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.0040 0.2200 0.0030"/>
+        </geometry>
+        <material name="sb_lip_accent"/>
+      </visual>
+      <visual>
+        <origin xyz="-0.0620 0.0 ${bay2_xyz[2] + 0.0080}" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.0040 0.2200 0.0100"/>
+        </geometry>
+        <material name="sb_lip_accent"/>
+      </visual>
+      <visual>
+        <origin xyz="0.0 0.1120 ${bay2_xyz[2] + 0.0080}" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.1160 0.0040 0.0100"/>
+        </geometry>
+        <material name="sb_lip_accent"/>
+      </visual>
+      <visual>
+        <origin xyz="0.0 -0.1120 ${bay2_xyz[2] + 0.0080}" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.1160 0.0040 0.0100"/>
+        </geometry>
+        <material name="sb_lip_accent"/>
+      </visual>
+    </link>
+
+    <xacro:if value="${show_demo_box in [True, 'true', 'True', '1', 1]}">
+      <joint name="${prefix}demo_box_visual_joint" type="fixed">
+        <parent link="${prefix}rear_rack_link"/>
+        <child link="${prefix}demo_box_visual_link"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </joint>
+      <link name="${prefix}demo_box_visual_link">
+        <visual>
+          <origin xyz="0.0 0.0 ${bay1_xyz[2] + 0.0555}" rpy="0 0 0"/>
+          <geometry>
+            <box size="0.1050 0.1400 0.1050"/>
+          </geometry>
+          <material name="sb_carton_brown"/>
+        </visual>
+      </link>
+    </xacro:if>
+
+    <joint name="${prefix}rear_rack_bay_1_joint" type="fixed">
+      <parent link="${prefix}rear_rack_link"/>
+      <child link="${prefix}rear_rack_bay_1_link"/>
+      <origin xyz="${bay1_xyz[0]} ${bay1_xyz[1]} ${bay1_xyz[2]}" rpy="0 0 0"/>
+    </joint>
+    <link name="${prefix}rear_rack_bay_1_link"/>
+
+    <joint name="${prefix}rear_rack_bay_2_joint" type="fixed">
+      <parent link="${prefix}rear_rack_link"/>
+      <child link="${prefix}rear_rack_bay_2_link"/>
+      <origin xyz="${bay2_xyz[0]} ${bay2_xyz[1]} ${bay2_xyz[2]}" rpy="0 0 0"/>
+    </joint>
+    <link name="${prefix}rear_rack_bay_2_link"/>
+  </xacro:macro>
+</robot>
